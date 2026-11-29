@@ -9,7 +9,7 @@ export const AiInsights = () => {
         <div className="space-y-6">
             <div className="flex items-center gap-2">
                 <Image src={starIcon} alt="Star icon" />
-                <h3 className="text-xl font-bold">Insights com IA</h3>
+                <h3 className="text-xl font-bold text-white">Insights com IA</h3>
             </div>
 
             <div className="bg-[#161b26] p-6 rounded-2xl border border-[#1d293d] flex gap-4">
@@ -43,7 +43,7 @@ export const AiInsights = () => {
             </div>
 
             <button
-                className="flex items-center justify-center gap-3 w-full
+                className="flex items-center justify-center gap-3 w-full text-white
             border-2 border-dashed border-[#1E293B] py-4 rounded-2xl hover:border-[#9333EA] cursor-pointer hover:text-[#9333EA]"
             >
                 <Image src={refreshIcon} alt="Refresh icon" />
