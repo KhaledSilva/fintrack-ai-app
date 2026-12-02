@@ -7,17 +7,14 @@ import { AiInsights } from "./_components/ai-insights";
 import { RecentTransactions } from "./_components/recent-transactions";
 import { getDashboard } from "./_data/get-dashboard";
 import dayjs from "dayjs";
-import { connection } from "next/server";
 
 interface DashboardPageProps {
     searchParams: Promise<{
-        month?: string
-    }>
+        month?: string;
+    }>;
 }
 
 export default async function Home({ searchParams }: DashboardPageProps) {
-    await connection();
-
     const { month } = await searchParams;
 
     const selectedMonth = month ?? dayjs().format("MM");
@@ -28,7 +25,7 @@ export default async function Home({ searchParams }: DashboardPageProps) {
         <div className="flex min-h-screen bg-[#0F111A]">
             <Sidebar />
             <div className="flex flex-1 flex-col">
-                <Header userName="Usuário" date={new Date()} />
+                <Header userName={data.session.user.name} date={new Date()} />
                 <main className="p-8 space-y-8">
                     <section className="grid lg:grid-cols-3 grid-cols-1 gap-6">
                         <div className="lg:col-span-2 col-span-1">
@@ -44,10 +41,10 @@ export default async function Home({ searchParams }: DashboardPageProps) {
                     <section className="flex gap-8">
                         <div className="flex-1">
                             <ChartCard
-                                depositsTotal={5000}
-                                expensesTotal={2300}
-                                investmentsTotal={1000}
-                                balance={1700}
+                                depositsTotal={data.depositsTotal}
+                                expensesTotal={data.expensesTotal}
+                                investmentsTotal={data.investmentsTotal}
+                                balance={data.balance}
                             />
                         </div>
 
