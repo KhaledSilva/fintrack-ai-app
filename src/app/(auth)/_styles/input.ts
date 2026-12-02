@@ -1,1 +1,1 @@
-export const inputClass = "w-full p-4 border rounded-2xl border-zinc-800 outline-none placeholder:text-zinc-600"
+export const inputClass = "w-full text-white p-4 border rounded-2xl border-zinc-800 outline-none placeholder:text-zinc-600"
