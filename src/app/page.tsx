@@ -1,3 +1,4 @@
+export const instant = false;
 import { Sidebar } from "./_components/sidebar";
 import { Header } from "./_components/header";
 import BalanceCard from "./_components/balance-card";
@@ -17,9 +18,9 @@ interface DashboardPageProps {
 export default async function Home({ searchParams }: DashboardPageProps) {
     const { month } = await searchParams;
 
-    const selectedMonth = month ?? dayjs().format("MM");
+    const currentMonth = month ?? dayjs().format('MM')
 
-    const data = await getDashboard(selectedMonth);
+    const data = await getDashboard(currentMonth)
 
     return (
         <div className="flex min-h-screen bg-[#0F111A]">
@@ -35,7 +36,10 @@ export default async function Home({ searchParams }: DashboardPageProps) {
                                 expenses={data.expensesTotal}
                             />
                         </div>
-                        <FinancialMetricCard difference={300} percentage={12} />
+                        <FinancialMetricCard 
+                        difference={data.difference}
+                        percentage={data.percentage} 
+                        />
                     </section>
 
                     <section className="flex gap-8">
@@ -49,7 +53,17 @@ export default async function Home({ searchParams }: DashboardPageProps) {
                         </div>
 
                         <div className="flex-1">
-                            <AiInsights />
+                            <AiInsights 
+                            month={currentMonth}
+                            year={dayjs().year()}
+                            depositsTotal={data.depositsTotal}
+                            expensesTotal={data.expensesTotal}
+                            investmentsTotal={data.investmentsTotal}
+                            balance={data.balance}
+                            totalExpensePerCategory={
+                                data.totalExpensePerCategory
+                            }
+                            />
                         </div>
                     </section>
 
