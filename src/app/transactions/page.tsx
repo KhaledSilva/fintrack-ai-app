@@ -1,3 +1,5 @@
+export const instant = false;
+
 import Image from "next/image";
 import { Inter } from "next/font/google";
 
@@ -109,7 +111,7 @@ export default async function TransactionsPage() {
                                         Valor
                                     </TableHead>
                                     <TableHead className="h-auto px-4 py-4 text-right text-xs font-semibold uppercase tracking-[0.05em] text-[#94A3B8]">
-                                        Acoes
+                                        Ações
                                     </TableHead>
                                 </TableRow>
                             </TableHeader>
