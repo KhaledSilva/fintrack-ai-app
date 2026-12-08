@@ -8,6 +8,7 @@ import transactionsIcon from "@/src/assets/transactions-icon.png";
 import logo from "@/src/assets/logo.png";
 import Link from "next/link";
 import { Logout } from "./logout";
+import { usePathname } from "next/navigation";
 
 const inter = Inter({
     subsets: ["latin"],
@@ -18,6 +19,8 @@ export const Sidebar = () => {
     const [isOpen, setIsOpen] = useState(false);
 
     const closeMenu = () => setIsOpen(false);
+
+    const pathname = usePathname();
 
     return (
         <>
@@ -72,7 +75,11 @@ export const Sidebar = () => {
                     <Link
                         href="/"
                         onClick={closeMenu}
-                        className="flex w-full items-center gap-3 rounded-xl bg-[#9333EA] px-4 py-3 text-white"
+                        className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 transition-colors ${
+                            pathname === "/"
+                                ? "bg-[#9333EA] text-white"
+                                : "text-[#94A3B8] hover:bg-[#9333EA]/10 hover:text-white"
+                        }`}
                     >
                         <Image src={dashboardIcon} alt="" />
                         <span className="text-base font-medium">Dashboard</span>
@@ -81,7 +88,11 @@ export const Sidebar = () => {
                     <Link
                         href="/transactions"
                         onClick={closeMenu}
-                        className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-[#94A3B8]"
+                        className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 transition-colors ${
+                            pathname === "/transactions"
+                                ? "bg-[#9333EA] text-white"
+                                : "text-[#94A3B8] hover:bg-[#9333EA]/10 hover:text-white"
+                        }`}
                     >
                         <Image src={transactionsIcon} alt="" />
                         <span className="text-base font-medium">
