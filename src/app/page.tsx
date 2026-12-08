@@ -18,14 +18,14 @@ interface DashboardPageProps {
 export default async function Home({ searchParams }: DashboardPageProps) {
     const { month } = await searchParams;
 
-    const currentMonth = month ?? dayjs().format('MM')
+    const currentMonth = month ?? dayjs().format("MM");
 
-    const data = await getDashboard(currentMonth)
+    const data = await getDashboard(currentMonth);
 
     return (
-        <div className="flex min-h-screen bg-[#0F111A]">
+        <div className="min-h-screen bg-[#0F111A]">
             <Sidebar />
-            <div className="flex flex-1 flex-col">
+            <div className="ml-64 flex min-h-screen flex-col">
                 <Header userName={data.session.user.name} date={new Date()} />
                 <main className="p-8 space-y-8">
                     <section className="grid lg:grid-cols-3 grid-cols-1 gap-6">
@@ -36,9 +36,9 @@ export default async function Home({ searchParams }: DashboardPageProps) {
                                 expenses={data.expensesTotal}
                             />
                         </div>
-                        <FinancialMetricCard 
-                        difference={data.difference}
-                        percentage={data.percentage} 
+                        <FinancialMetricCard
+                            difference={data.difference}
+                            percentage={data.percentage}
                         />
                     </section>
 
@@ -53,16 +53,16 @@ export default async function Home({ searchParams }: DashboardPageProps) {
                         </div>
 
                         <div className="flex-1">
-                            <AiInsights 
-                            month={currentMonth}
-                            year={dayjs().year()}
-                            depositsTotal={data.depositsTotal}
-                            expensesTotal={data.expensesTotal}
-                            investmentsTotal={data.investmentsTotal}
-                            balance={data.balance}
-                            totalExpensePerCategory={
-                                data.totalExpensePerCategory
-                            }
+                            <AiInsights
+                                month={currentMonth}
+                                year={dayjs().year()}
+                                depositsTotal={data.depositsTotal}
+                                expensesTotal={data.expensesTotal}
+                                investmentsTotal={data.investmentsTotal}
+                                balance={data.balance}
+                                totalExpensePerCategory={
+                                    data.totalExpensePerCategory
+                                }
                             />
                         </div>
                     </section>

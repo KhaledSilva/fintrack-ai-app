@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { Inter } from "next/font/google";
-
 import dashboardIcon from "@/src/assets/dashboard-icon.png";
 import transactionsIcon from "@/src/assets/transactions-icon.png";
 import logo from "@/src/assets/logo.png";
@@ -15,7 +14,7 @@ const inter = Inter({
 export const Sidebar = () => {
     return (
         <aside
-            className={`${inter.className} flex w-64 flex-col border-r border-[#1E293B] bg-[#0F111A] text-[#F1F5F9]`}
+            className={`${inter.className} fixed left-0 top-0 z-50 flex h-screen w-64 flex-col border-r border-[#1E293B] bg-[#0F111A] text-[#F1F5F9]`}
         >
             <div className="flex items-center gap-3 px-6 py-6">
                 <div className="bg-[#9333EA] rounded-xl py-4 px-2.5">
@@ -48,7 +47,7 @@ export const Sidebar = () => {
                 </Link>
             </nav>
 
-            <div className="border-t border-[#1E293B] px-6 py-6">
+            <div className="mt-auto border-t border-[#1E293B] px-6 py-6">
                 <Logout />
             </div>
         </aside>
