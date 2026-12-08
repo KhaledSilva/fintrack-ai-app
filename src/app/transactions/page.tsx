@@ -75,20 +75,127 @@ export default async function TransactionsPage() {
         <div className="flex min-h-screen bg-[#0F111A]">
             <Sidebar />
 
-            <div className={`ml-0 flex min-w-0 flex-1 flex-col md:ml-64 ${inter.className}`}>
+            <div
+                className={`ml-0 flex min-w-0 flex-1 flex-col md:ml-64 ${inter.className}`}
+            >
                 <Header userName={session.user.name} date={new Date()} />
 
                 <main className="min-w-0 p-4 sm:p-6 lg:p-8">
                     <section className="space-y-1">
                         <h1 className="text-2xl font-bold leading-[1.2] tracking-[-0.025em] text-white sm:text-[30px]">
-                            Transacoes
+                            Transações
                         </h1>
                         <p className="text-sm text-[#90A1B9]">
                             Gerencie suas entradas, despesas e investimentos
                         </p>
                     </section>
 
-                    <section className="mt-6 min-w-0 overflow-hidden rounded-3xl border border-white/10 bg-[rgba(30,41,59,0.8)] shadow-[0px_8px_10px_-6px_rgba(0,0,0,0.2),0px_20px_25px_-5px_rgba(0,0,0,0.2)]">
+                    <section className="mt-6 space-y-4 md:hidden">
+                        {transactions.map((transaction) => (
+                            <div
+                                key={transaction.id}
+                                className="rounded-2xl border border-white/10 bg-[rgba(30,41,59,0.8)] p-4 shadow-lg"
+                            >
+                                {/* Nome e valor */}
+                                <div className="flex items-start justify-between gap-3">
+                                    <div className="min-w-0">
+                                        <h3 className="break-words text-base font-semibold text-white">
+                                            {transaction.name}
+                                        </h3>
+
+                                        <p className="mt-1 text-xs text-[#90A1B9]">
+                                            {formatDate(transaction.date)}
+                                        </p>
+                                    </div>
+
+                                    <span
+                                        className={`shrink-0 text-sm font-bold ${
+                                            transaction.type === "EXPENSE"
+                                                ? "text-[#FF6467]"
+                                                : "text-[#00D492]"
+                                        }`}
+                                    >
+                                        {formatCurrency(
+                                            Number(transaction.amount)
+                                        )}
+                                    </span>
+                                </div>
+
+                                <div className="my-4 border-t border-white/10" />
+
+                                {/* Informações da transação */}
+                                <div className="grid grid-cols-2 gap-x-4 gap-y-4">
+                                    <div>
+                                        <p className="text-xs text-[#90A1B9]">
+                                            Categoria
+                                        </p>
+                                        <p className="mt-1 text-sm text-[#CAD5E2]">
+                                            {
+                                                TRANSACTION_CATEGORY_LABELS[
+                                                    transaction.category
+                                                ]
+                                            }
+                                        </p>
+                                    </div>
+
+                                    <div>
+                                        <p className="text-xs text-[#90A1B9]">
+                                            Método
+                                        </p>
+                                        <p className="mt-1 text-sm text-[#CAD5E2]">
+                                            {
+                                                TRANSACTION_PAYMENT_METHOD_LABELS[
+                                                    transaction.paymentMethod
+                                                ]
+                                            }
+                                        </p>
+                                    </div>
+
+                                    <div>
+                                        <p className="text-xs text-[#90A1B9]">
+                                            Tipo
+                                        </p>
+
+                                        <span
+                                            className={`mt-1 inline-flex rounded-full px-2.5 py-1 text-xs font-medium ${TYPE_BADGE_STYLES[transaction.type]}`}
+                                        >
+                                            {
+                                                TRANSACTION_TYPE_LABELS[
+                                                    transaction.type
+                                                ]
+                                            }
+                                        </span>
+                                    </div>
+
+                                    <div>
+                                        <p className="text-xs text-[#90A1B9]">
+                                            Data
+                                        </p>
+                                        <p className="mt-1 text-sm text-[#CAD5E2]">
+                                            {formatDate(transaction.date)}
+                                        </p>
+                                    </div>
+                                </div>
+
+                                {/* Ações */}
+                                <div className="mt-4 flex justify-end gap-4 border-t border-white/10 pt-4">
+                                    <Image
+                                        src={EditIcon}
+                                        alt="Editar transação"
+                                        className="h-5 w-5 cursor-pointer"
+                                    />
+
+                                    <Image
+                                        src={DeleteIcon}
+                                        alt="Deletar transação"
+                                        className="h-5 w-5 cursor-pointer"
+                                    />
+                                </div>
+                            </div>
+                        ))}
+                    </section>
+
+                    <section className="mt-6 hidden min-w-0 overflow-hidden rounded-3xl border border-white/10 bg-[rgba(30,41,59,0.8)] shadow-[0px_8px_10px_-6px_rgba(0,0,0,0.2),0px_20px_25px_-5px_rgba(0,0,0,0.2)] md:block">
                         <Table>
                             <TableHeader className="bg-white/6">
                                 <TableRow className="border-b border-white/10 hover:bg-transparent">
