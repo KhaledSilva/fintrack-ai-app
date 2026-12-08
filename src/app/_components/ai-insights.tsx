@@ -49,7 +49,9 @@ export const AiInsights = ({
     );
 
     const fetchInsights = useCallback(async () => {
-    
+        setLoading(true);
+        setError(null);
+
         try {
             const response = await fetch("/api/ai-insights", {
                 method: "POST",
@@ -66,22 +68,23 @@ export const AiInsights = ({
                     totalExpensePerCategory,
                 }),
             });
-    
+
             const data = await response.json();
-    
+
             if (!response.ok) {
                 throw new Error(
                     data.error ?? "Erro ao carregar a análise com IA"
                 );
             }
-    
-            setSuggestion((data as AiResponse).suggestion ?? null)
-            setTopCategory((data as AiResponse).topCategory ?? null)
-            setTopCategoryAmount((data as AiResponse).topCategoryAmount ?? null)
-    
+
+            setSuggestion((data as AiResponse).suggestion ?? null);
+            setTopCategory((data as AiResponse).topCategory ?? null);
+            setTopCategoryAmount(
+                (data as AiResponse).topCategoryAmount ?? null
+            );
         } catch (err) {
             console.error("Erro ao buscar insights:", err);
-    
+
             setError(
                 err instanceof Error
                     ? err.message
@@ -103,7 +106,6 @@ export const AiInsights = ({
     useEffect(() => {
         fetchInsights();
     }, [fetchInsights]);
-    
 
     return (
         <div className="min-w-0 space-y-4 sm:space-y-6">
@@ -181,7 +183,7 @@ export const AiInsights = ({
             <button
                 type="button"
                 disabled={loading}
-                className="flex min-h-12 w-full items-center justify-center gap-3 rounded-2xl border-2 border-dashed border-[#1E293B] px-3 py-3 text-white hover:border-[#9333EA] hover:text-[#9333EA]"
+                className="flex min-h-12 w-full items-center justify-center gap-3 rounded-2xl border-2 border-dashed border-[#1E293B] px-3 py-3 text-white transition-colors hover:border-[#9333EA] hover:text-[#9333EA] cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
                 onClick={fetchInsights}
             >
                 {loading ? (
@@ -190,7 +192,9 @@ export const AiInsights = ({
                     <Image src={refreshIcon} alt="Refresh icon" />
                 )}
 
-                <span>Atualizar análise</span>
+                <span>
+                    {loading ? "Atualizando análise..." : "Atualizar análise"}
+                </span>
             </button>
         </div>
     );
