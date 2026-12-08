@@ -41,7 +41,8 @@ export default function SignInPage() {
     const router = useRouter();
 
     const onSubmit = async (data: SignInFormData) => {
-        console.log(data);
+        setApiError("");
+
         try {
             const { data: result, error: err } = await authClient.signIn.email({
                 email: data.email,
@@ -50,17 +51,17 @@ export default function SignInPage() {
             });
 
             if (err) {
-                setApiError(
-                    err.message ?? "Erro ao criar conta. Tente outro email."
-                );
+                setApiError("E-mail ou senha incorretos.");
                 return;
             }
 
-            if (result) router.push("/");
-
-            reset();
-        } catch (error) {
-            setApiError("Error inesperado. Tente novamente.");
+            if (result) {
+                reset();
+                router.push("/");
+            }
+        } catch (err) {
+            console.error("Erro ao realizar login:", err);
+            setApiError("Erro inesperado. Tente novamente.");
         }
     };
 
@@ -105,11 +106,18 @@ export default function SignInPage() {
                     </p>
                 )}
 
+                {apiError && (
+                    <p className="text-sm text-red-500 text-center">
+                        {apiError}
+                    </p>
+                )}
+
                 <button
                     type="submit"
-                    className="w-full bg-[#9333EA] text-white flex items-center justify-center gap-2 font-semibold rounded-2xl py-4 cursor-pointer"
+                    disabled={isSubmitting}
+                    className="w-full bg-[#9333EA] text-white flex items-center justify-center gap-2 font-semibold rounded-2xl py-4 cursor-pointer disabled:opacity-50"
                 >
-                    <span>Entrar</span>
+                    <span>{isSubmitting ? "Entrando..." : "Entrar"}</span>
                     <Image src={ArrowIcon} alt="Ícone de seta do botão" />
                 </button>
             </form>
