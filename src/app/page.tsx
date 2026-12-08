@@ -25,7 +25,7 @@ export default async function Home({ searchParams }: DashboardPageProps) {
     return (
         <div className="min-h-screen bg-[#0F111A]">
             <Sidebar />
-            <div className="ml-64 flex min-h-screen flex-col">
+            <div className="ml-0 flex min-h-screen flex-col md:ml-64">
                 <Header userName={data.session.user.name} date={new Date()} />
                 <main className="p-8 space-y-8">
                     <section className="grid lg:grid-cols-3 grid-cols-1 gap-6">
