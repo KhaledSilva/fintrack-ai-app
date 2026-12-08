@@ -13,7 +13,11 @@ export const MonthSelect = () => {
     }
 
     return (
-        <select value={currentMonth} onChange={handleChange}>
+        <select
+            value={currentMonth}
+            onChange={handleChange}
+            className="cursor-pointer bg-transparent text-white outline-none border-none focus:ring-0 [&>option]:bg-white [&>option]:text-black"
+        >
             <option value="01">Janeiro</option>
             <option value="02">Fevereiro</option>
             <option value="03">Março</option>
