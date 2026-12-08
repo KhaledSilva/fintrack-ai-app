@@ -106,27 +106,27 @@ export const AiInsights = ({
     
 
     return (
-        <div className="space-y-6">
+        <div className="min-w-0 space-y-4 sm:space-y-6">
             <div className="flex items-center gap-2">
                 <Image src={starIcon} alt="Star icon" />
-                <h3 className="text-xl font-bold text-white">
+                <h3 className="text-lg font-bold text-white sm:text-xl">
                     Insights com IA
                 </h3>
             </div>
 
             {loading ? (
-                <div className="bg-[#161b26] p-8 rounded-2xl border border-[#1d293d] flex flex-col items-center justify-center gap-4 min-h-[200px]">
+                <div className="flex min-h-[200px] flex-col items-center justify-center gap-4 rounded-2xl border border-[#1d293d] bg-[#161b26] p-5 sm:p-8">
                     <Loader2
                         className="h-10 w-10 animate-spin text-violet-500"
                         aria-hidden
                     />
-                    <p className="text-sm text-slate-400">
+                    <p className="text-center text-sm text-slate-400">
                         Analisando seus dados do mês…
                     </p>
                 </div>
             ) : error ? (
-                <div className="bg-red-500/10 border border-red-500/20 p-6 rounded-2xl">
-                    <p className="text-sm text-red-400">{error}</p>
+                <div className="rounded-2xl border border-red-500/20 bg-red-500/10 p-4 sm:p-6">
+                    <p className="break-words text-sm text-red-400">{error}</p>
                     <button
                         type="button"
                         onClick={fetchInsights}
@@ -138,16 +138,16 @@ export const AiInsights = ({
             ) : (
                 <>
                     {topCategory && topCategoryAmount && (
-                        <div className="bg-[#161b26] p-6 rounded-2xl border border-[#1d293d] flex gap-4">
+                        <div className="flex min-w-0 gap-3 rounded-2xl border border-[#1d293d] bg-[#161b26] p-4 sm:gap-4 sm:p-6">
                             <div className="bg-purple-100 dark:bg-purple-500/20 text-primary p-3 rounded-xl h-fit">
                                 <Image src={insightsIcon} alt="Insights Icon" />
                             </div>
 
-                            <div>
+                            <div className="min-w-0">
                                 <p className="text-slate-400 text-sm">
                                     Categoria com maior gasto
                                 </p>
-                                <p className="font-semibold text-white">
+                                <p className="break-words font-semibold text-white">
                                     {topCategory}: {topCategoryAmount}
                                 </p>
                             </div>
@@ -155,7 +155,7 @@ export const AiInsights = ({
                     )}
 
                     {suggestion && (
-                        <div className="bg-emerald-500/5 border-emerald-500/20 p-6 rounded-2xl border flex gap-4">
+                        <div className="flex min-w-0 gap-3 rounded-2xl border border-emerald-500/20 bg-emerald-500/5 p-4 sm:gap-4 sm:p-6">
                             <div className="bg-emerald-100 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 p-3 rounded-xl h-fit shrink-0">
                                 <Image src={bulbIcon} alt="Bulb Icon" />
                             </div>
@@ -163,7 +163,7 @@ export const AiInsights = ({
                                 <p className="font-medium text-emerald-400 mb-2">
                                     Sugestão de economia
                                 </p>
-                                <div className="text-sm text-slate-300 whitespace-pre-line leading-relaxed">
+                                <div className="break-words whitespace-pre-line text-sm leading-relaxed text-slate-300">
                                     {suggestion}
                                 </div>
                             </div>
@@ -173,7 +173,7 @@ export const AiInsights = ({
             )}
 
             {!suggestion && !topCategory && !loading && !error && (
-                <div className="bg-[#161b26] p-6 rounded-2xl border border-[#1d293d] text-center text-slate-400 text-sm">
+                <div className="rounded-2xl border border-[#1d293d] bg-[#161b26] p-4 text-center text-sm text-slate-400 sm:p-6">
                     Adicione transações no mês para receber sugestões da IA.
                 </div>
             )}
@@ -181,7 +181,7 @@ export const AiInsights = ({
             <button
                 type="button"
                 disabled={loading}
-                className="flex items-center justify-center gap-3 w-full text-white border-2 border-dashed border-[#1E293B] py-4 rounded-2xl hover:border-[#9333EA] cursor-pointer hover:text-[#9333EA]"
+                className="flex min-h-12 w-full items-center justify-center gap-3 rounded-2xl border-2 border-dashed border-[#1E293B] px-3 py-3 text-white hover:border-[#9333EA] hover:text-[#9333EA]"
                 onClick={fetchInsights}
             >
                 {loading ? (

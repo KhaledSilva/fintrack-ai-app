@@ -25,11 +25,11 @@ export default async function Home({ searchParams }: DashboardPageProps) {
     return (
         <div className="min-h-screen bg-[#0F111A]">
             <Sidebar />
-            <div className="ml-0 flex min-h-screen flex-col md:ml-64">
+            <div className="ml-0 flex min-h-screen min-w-0 flex-col md:ml-64">
                 <Header userName={data.session.user.name} date={new Date()} />
-                <main className="p-8 space-y-8">
-                    <section className="grid lg:grid-cols-3 grid-cols-1 gap-6">
-                        <div className="lg:col-span-2 col-span-1">
+                <main className="min-w-0 space-y-6 p-4 sm:space-y-8 sm:p-6 lg:p-8">
+                    <section className="grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-3">
+                        <div className="min-w-0 lg:col-span-2">
                             <BalanceCard
                                 balance={data.balance}
                                 revenues={data.depositsTotal}
@@ -42,8 +42,8 @@ export default async function Home({ searchParams }: DashboardPageProps) {
                         />
                     </section>
 
-                    <section className="flex gap-8">
-                        <div className="flex-1">
+                    <section className="grid min-w-0 grid-cols-1 gap-6 xl:grid-cols-2 xl:gap-8">
+                        <div className="min-w-0">
                             <ChartCard
                                 depositsTotal={data.depositsTotal}
                                 expensesTotal={data.expensesTotal}
@@ -52,7 +52,7 @@ export default async function Home({ searchParams }: DashboardPageProps) {
                             />
                         </div>
 
-                        <div className="flex-1">
+                        <div className="min-w-0">
                             <AiInsights
                                 month={currentMonth}
                                 year={dayjs().year()}

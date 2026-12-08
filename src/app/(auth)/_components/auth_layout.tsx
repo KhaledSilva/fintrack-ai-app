@@ -20,8 +20,8 @@ export const AuthLayout = ({
     footerText,
 }: AuthLayoutProps) => {
     return (
-        <section className="min-h-screen bg-[#0B0E14] flex items-center justify-center p-10">
-            <div className="bg-[#18181B] w-full max-w-md p-8 rounded-2xl">
+        <section className="flex min-h-screen items-center justify-center bg-[#0B0E14] p-4 sm:p-8">
+            <div className="w-full max-w-md rounded-2xl bg-[#18181B] p-5 sm:p-8">
                 <div className="flex flex-col items-center mb-8">
                     <div className="bg-[#9333EA] h-16 w-16 flex items-center justify-center rounded-2xl mb-6">
                         <Image
@@ -30,8 +30,8 @@ export const AuthLayout = ({
                         />
                     </div>
 
-                    <h1 className="text-2xl font-bold text-white">{title}</h1>
-                    <p className="text-[#9F9FA9] text-sm">{description}</p>
+                    <h1 className="text-center text-2xl font-bold text-white">{title}</h1>
+                    <p className="text-center text-sm text-[#9F9FA9]">{description}</p>
                 </div>
 
                 {children}

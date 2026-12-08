@@ -13,20 +13,20 @@ export const FinancialMetricCard = ({
     const isPositive = difference >= 0
 
     return (
-        <div className="flex flex-col items-center justify-center bg-[#161B26] rounded-2xl py-6 px-4">
+        <div className="flex min-w-0 flex-col items-center justify-center rounded-2xl bg-[#161B26] px-4 py-5 sm:py-6">
             <div className="mb-4 py-5 px-4 bg-[#10B981]/20 rounded-full">
                 <Image src={PigIcon} alt="Pig Icon" />
             </div>
             <h4 className="text-lg font-bold mb-2">Economia do mês</h4>
             <p
-                className={`text-3xl font-bold mb-2
+                className={`mb-2 text-2xl font-bold sm:text-3xl
                 ${isPositive ? 'text-[#10B981]' : 'text-red-500'}
                 `}
             >
                 {isPositive ? '+' : '-'}
                 {Math.abs(percentage).toFixed(0)}%
             </p>
-            <p className="text-center text-xs text-[#64748B]">
+            <p className="max-w-full break-words text-center text-xs text-[#64748B]">
                 {isPositive
                     ? `Você economizou ${Math.abs(difference).toLocaleString(
                           'pt-BR',

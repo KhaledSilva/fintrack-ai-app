@@ -56,7 +56,7 @@ export function DonutChart({
     return (
         <div className="w-full flex flex-col">
             {/* Área fixa do gráfico */}
-            <div className="relative w-full h-64">
+            <div className="relative h-56 w-full sm:h-64">
                 <ResponsiveContainer width="100%" height="100%">
                     <PieChart>
                         <Pie
@@ -75,7 +75,7 @@ export function DonutChart({
                 <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
                     <span className="text-xs text-muted-foreground">SALDO</span>
 
-                    <span className="text-2xl font-bold">
+                    <span className="max-w-[90%] break-words text-center text-lg font-bold leading-tight sm:text-2xl">
                         {balance.toLocaleString("pt-BR", {
                             style: "currency",
                             currency: "BRL",

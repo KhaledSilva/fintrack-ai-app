@@ -19,14 +19,13 @@ export const Header = ({ userName, date }: HeaderProps) => {
 
     return (
         <header
-            className={`${inter.className} flex items-center justify-between 
-            border-b border-[#1E293B] bg-[#0F111A] px-8 py-4`}
+            className={`${inter.className} flex min-w-0 items-center justify-between gap-3 border-b border-[#1E293B] bg-[#0F111A] px-4 py-4 sm:px-6 lg:px-8`}
         >
-            <div className="flex flex-col">
-                <div className="text-lg font-bold leading-6 tracking-[-0.025em] text-[#F1F5F9]">
+            <div className="min-w-0">
+                <div className="break-words text-sm font-bold leading-5 tracking-[-0.025em] text-[#F1F5F9] sm:text-lg sm:leading-6">
                     {greeting}
                 </div>
-                <div className="text-xs font-normal leading-4 tracking-[-0.025em] text-[#94A3B8]">
+                <div className="mt-1 text-[11px] font-normal leading-4 tracking-[-0.025em] text-[#94A3B8] sm:text-xs">
                     {date
                         .toLocaleDateString("pt-BR", {
                             weekday: "long",
@@ -37,7 +36,7 @@ export const Header = ({ userName, date }: HeaderProps) => {
                 </div>
             </div>
 
-            <div className="h-10 w-10 overflow-hidden rounded-full bg-[#1E293B]">
+            <div className="h-10 w-10 shrink-0 overflow-hidden rounded-full bg-[#1E293B]">
                 <Image
                     src={userAvatar}
                     alt="Usuário"

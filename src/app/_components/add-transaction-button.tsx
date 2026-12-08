@@ -13,6 +13,7 @@ import {
     DialogTitle,
     DialogTrigger,
     DialogFooter,
+    DialogClose,
 } from "@/src/app/_components/ui/dialog";
 import { Label } from "./ui/label";
 import { Input } from "./ui/input";
@@ -260,12 +261,17 @@ export const AddTransactionButton = () => {
                         </div>
 
                         <DialogFooter className="bg-[#1E293B] gap-4 border-none">
-                            <button className="border border-[#CAD5E2] rounded-lg w-1/3 py-2.5 cursor-pointer">
-                                Cancelar
-                            </button>
+                            <DialogClose asChild>
+                                <button
+                                    type="button"
+                                    className="w-full flex-1 cursor-pointer rounded-lg border border-[#CAD5E2] py-2.5 sm:w-auto"
+                                >
+                                    Cancelar
+                                </button>
+                            </DialogClose>
                             <button
                                 type="submit"
-                                className="bg-[#8E51FF] w-2/3 flex items-center justify-center gap-2 rounded-xl cursor-pointer"
+                                className="flex w-full flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#8E51FF] py-2.5 sm:w-auto"
                                 disabled={isSubmitting}
                             >
                                 <Image src={ConfirmIcon} alt="Confirm Icon" />

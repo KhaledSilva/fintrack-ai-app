@@ -75,12 +75,12 @@ export default async function TransactionsPage() {
         <div className="flex min-h-screen bg-[#0F111A]">
             <Sidebar />
 
-            <div className={`flex flex-1 flex-col ${inter.className}`}>
+            <div className={`ml-0 flex min-w-0 flex-1 flex-col md:ml-64 ${inter.className}`}>
                 <Header userName={session.user.name} date={new Date()} />
 
-                <main className="p-8">
+                <main className="min-w-0 p-4 sm:p-6 lg:p-8">
                     <section className="space-y-1">
-                        <h1 className="text-[30px] font-bold leading-[1.2] tracking-[-0.025em] text-white">
+                        <h1 className="text-2xl font-bold leading-[1.2] tracking-[-0.025em] text-white sm:text-[30px]">
                             Transacoes
                         </h1>
                         <p className="text-sm text-[#90A1B9]">
@@ -88,7 +88,7 @@ export default async function TransactionsPage() {
                         </p>
                     </section>
 
-                    <section className="mt-6 overflow-hidden rounded-3xl border border-white/10 bg-[rgba(30,41,59,0.8)] shadow-[0px_8px_10px_-6px_rgba(0,0,0,0.2),0px_20px_25px_-5px_rgba(0,0,0,0.2)]">
+                    <section className="mt-6 min-w-0 overflow-hidden rounded-3xl border border-white/10 bg-[rgba(30,41,59,0.8)] shadow-[0px_8px_10px_-6px_rgba(0,0,0,0.2),0px_20px_25px_-5px_rgba(0,0,0,0.2)]">
                         <Table>
                             <TableHeader className="bg-white/6">
                                 <TableRow className="border-b border-white/10 hover:bg-transparent">

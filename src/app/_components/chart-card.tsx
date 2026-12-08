@@ -15,8 +15,8 @@ export const ChartCard = ({
     balance,
 }: DonutChartProps) => {
     return (
-        <div className="bg-[#161B26] text-white py-9 px-8 rounded-3xl">
-            <div className="flex items-center justify-between">
+        <div className="min-w-0 rounded-3xl bg-[#161B26] px-4 py-6 text-white sm:px-8 sm:py-9">
+            <div className="flex items-center justify-between gap-3">
                 <h3>Gráficos</h3>
                 <MonthSelect />
             </div>

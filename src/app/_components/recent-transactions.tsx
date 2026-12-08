@@ -10,8 +10,8 @@ export const RecentTransactions = async () => {
 
     return (
         <div>
-            <div className="flex justify-between items-center mb-5">
-                <p className="text-xl font-bold text-white">Transações recentes</p>
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+                <p className="text-lg font-bold text-white sm:text-xl">Transações recentes</p>
                 <AddTransactionButton />
             </div>
 
@@ -19,24 +19,24 @@ export const RecentTransactions = async () => {
                 {RecentTransactions.map((transaction) => (
                     <div
                         key={transaction.id}
-                        className="p-5 flex gap-4 text-white border-b last:border-none border-[#1d293d] hover:bg-slate-800/50 transition-colors"
+                        className="flex min-w-0 gap-3 border-b border-[#1d293d] p-4 text-white transition-colors last:border-none hover:bg-slate-800/50 sm:gap-4 sm:p-5"
                     >
                         <TransactionIcon type={transaction.type} />
 
-                        <div className="flex-1">
-                            <p>{transaction.name}</p>
-                            <p className="text-sm text-muted-foreground">
+                        <div className="min-w-0 flex-1">
+                            <p className="break-words">{transaction.name}</p>
+                            <p className="break-words text-sm text-muted-foreground">
                                 {dayjs(transaction.date).format("DD [de] MMMM")}{" "}
                                 • {transaction.category}
                             </p>
                         </div>
 
                         <span
-                            className={
+                            className={`max-w-[40%] break-words text-right text-sm sm:text-base ${
                                 transaction.type === "EXPENSE"
                                     ? "text-rose-500"
                                     : "text-emerald-500"
-                            }
+                            }`}
                         >
                             {transaction.type === "EXPENSE" ? "-" : "+"}
                             {Number(transaction.amount).toLocaleString(
